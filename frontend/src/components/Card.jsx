@@ -304,25 +304,25 @@ export default function Card({
             className={`${setHeaderBgColor()} ${setHeaderTextColor()} ${padding} py-5! uppercase font-bold pt-9 pb-8 hover:bg-yellow transition-colors duration-100 ease-in block`}
           >
             <div className="flex justify-between items-end">
-              <div className="flex items-center">
+              <div className="flex min-w-0 items-center">
                 <div
-                  className={`${makeBackgroundTailwindColor(userPost.settings.avatarColor)} size-12 flex justify-center items-center text-center border-3 border-black`}
+                  className={`${makeBackgroundTailwindColor(userPost.settings.avatarColor)} size-12 shrink-0 flex justify-center items-center text-center border-3 border-black`}
                 >
                   {userPost.avatar ? (
-                    <img src={userPost.avatar.url} className="size-full"></img>
+                    <img src={userPost.avatar.url} className="size-full object-cover"></img>
                   ) : (
                     <span className="uppercase text-white font-extrabold block text-2xl">
                       {userPost.username[0]}
                     </span>
                   )}
                 </div>
-                <div className="ml-5 flex flex-col justify-start">
+                <div className="ml-5 flex min-w-0 flex-col justify-start">
                   <p className="text-black text-3xl">{userPost.name}</p>
                   <p className="font-jetbrains lowercase text-gray font-extralight contrast-5">
                     @{userPost.username}
                   </p>
                   {userPost.bio && (
-                    <p className="font-jetbrains lowercase ">{userPost.bio}</p>
+                    <p className="font-jetbrains lowercase break-words text-black">{userPost.bio}</p>
                   )}
                 </div>
               </div>
