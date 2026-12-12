@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router";
+import { useSearchParams } from "react-router";
 
 import { api } from "../utils/axios-instance";
 import { queryClient } from "../utils/http";
@@ -11,10 +11,14 @@ import Modal from "../components/Modal";
 import AuthForm from "../components/AuthForm";
 
 export default function AuthPage() {
-  const navigate = useNavigate();
+  const [, setSearchParams] = useSearchParams();
 
   const handleOnClose = () => {
-    navigate(-1);
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      next.delete("auth");
+      return next;
+    }, { replace: true });
   };
 
   // Reauthentication uses the same phone spacing as login and signup.
@@ -23,7 +27,7 @@ export default function AuthPage() {
   const borderBody = "border-main-border border-3 border-y-0";
 
   return (
-    <Modal tailscaleMaxWidth="md" compactOnMobile>
+    <Modal onClose={handleOnClose} tailscaleMaxWidth="md" compactOnMobile>
       <div
         id="modal-header"
         className={`${padding} ${borderHeader} font-archivo-black uppercase flex justify-between text-xl font-bold bg-pink text-modal-title`}
