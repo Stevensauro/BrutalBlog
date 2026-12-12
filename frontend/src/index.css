@@ -1,0 +1,148 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
+@import "tailwindcss";
+
+@custom-variant light (&:is(.light *));
+
+:root {
+  --main: rgb(255, 251, 240);
+  --main-text: black;
+  --main-border: black;
+  --input: white;
+  --input-text: rgb(43, 43, 43);
+  --input-placeholder: rgb(159, 159, 159);
+  --logo: black;
+  --modal-title: white;
+  --login: var(--yellow);
+  --login-btn: black;
+  --button: var(--yellow);
+  --button-hover: black;
+  --button-text: black;
+  --button-text-hover: var(--yellow);
+  --yellow: rgb(255, 229, 0);
+  --pink: rgb(255, 45, 120);
+  --light-blue: rgb(0, 212, 255);
+  --purple: rgb(124, 58, 237);
+  --green: rgb(22, 163, 74);
+  --orange: rgb(234, 88, 12);
+  --dark-blue: rgb(2, 132, 199);
+  --gray: rgb(240, 237, 224);
+}
+
+[data-theme="dark"] {
+  --main: rgb(5, 4, 0);
+  --main-text: rgb(230, 222, 211);
+  --main-border: var(--logo);
+  --input: rgb(14, 14, 14);
+  --input-text: var(--main-text);
+  --input-placeholder: rgb(185, 185, 185);
+  --logo: var(--main-text);
+  --modal-title: black;
+  --login: black;
+  --login-btn: var(--logo);
+  --button: var(--yellow);
+  --button-hover: white;
+  --button-text: white;
+  --button-text-hover: black;
+  --yellow: rgb(56, 51, 8);
+  --pink: rgb(162, 1, 58);
+}
+
+@theme {
+  --font-archivo-black: "Archivo Black", sans-serif;
+  --font-archivo: "Archivo", sans-serif;
+  --font-jetbrains: "JetBrains Mono", serif;
+  --color-main: var(--main);
+  --color-main-text: var(--main-text);
+  --color-main-border: var(--main-border);
+  --color-logo: var(--logo);
+  --color-modal-title: var(--modal-title);
+  --color-login: var(--login);
+  --color-login-btn: var(--login-btn);
+  --color-button-hover: var(--button-hover);
+  --color-yellow: var(--yellow);
+  --color-pink: var(--pink);
+  --color-light-blue: var(--light-blue);
+  --color-purple: var(--purple);
+  --color-green: var(--green);
+  --color-orange: var(--orange);
+  --color-dark-blue: var(--dark-blue);
+  --color-gray: var(--gray);
+  --shadow-sharp-r1: 5px 5px 0 #000;
+  --shadow-sharp-r2: 10px 10px 0 #000;
+  --shadow-sharp-r3: 15px 15px 0 #000;
+}
+
+#card *{
+  border-color: var(--main-border);
+}
+
+button,
+a {
+  transition:
+    background-color 0.1s ease-out,
+    color 0.1s ease-in;
+}
+
+button:hover,
+a:hover {
+cursor: pointer;
+}
+
+#page-modal::backdrop {
+  background-color: #00000067;
+
+  /* Layer 1: Standard Grid | Layer 2: Offset Grid */
+  background-image:
+    radial-gradient(#000 1.5px, transparent 1.5px),
+    radial-gradient(#000 1.5px, transparent 1.5px);
+
+  /* Size of one grid cell */
+  background-size: 12px 12px;
+
+  /* Position: Layer 1 at (0,0) | Layer 2 at (50%, 50%) of the cell */
+  background-position:
+    0 0,
+    6px 6px;
+}
+
+#logo-text {
+  cursor: pointer;
+}
+
+form button,
+form a {
+  background-color: var(--button);
+  color: var(--button-text);
+  cursor: pointer;
+}
+
+form button:hover,
+form a:hover {
+  background-color: var(--button-hover);
+  color: var(--button-text-hover);
+}
+
+input {
+  background-color: var(--input);
+  color: var(--input-text);
+}
+
+input::-webkit-input-placeholder {
+  color: var(--input-placeholder);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0ede0;
+  border-left: 2px solid #0a0a0a;
+}

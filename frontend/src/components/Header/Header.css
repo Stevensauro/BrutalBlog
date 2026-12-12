@@ -1,0 +1,81 @@
+:root {
+  --header-submenu-button: white;
+  --header-submenu-button-hover: black;
+  --header-submenu-button-text: black;
+  --header-submenu-button-text-hover: white;
+  --header-submenu-border: black;
+}
+
+[data-theme="dark"] {
+  --header-submenu-button: black;
+  --header-submenu-button-hover: white;
+  --header-submenu-button-text: white;
+  --header-submenu-button-text-hover: black;
+  --header-submenu-border: white;
+}
+
+#header-nav #auth-button,
+#header-nav #username-button,
+#header-nav #notification-button {
+  border: 2px solid var(--header-submenu-border);
+}
+
+#header-nav #username-button,
+#header-nav #notification-button {
+  background-color: var(--header-submenu-button);
+  color: var(--header-submenu-button-text);
+  cursor: pointer;
+}
+
+#header-nav #username-button:hover {
+  background-color: var(--header-submenu-button-hover);
+  color: var(--header-submenu-button-text-hover);
+}
+
+#header-nav #auth-button {
+  background-color: var(--color-pink);
+  color: var(--header-submenu-button);
+}
+
+#header-nav #auth-button:hover {
+  background-color: var(--header-submenu-button-hover);
+}
+
+#header-nav dialog {
+  position: fixed;
+  inset: auto;
+  top: 5.2rem;
+  right: 1.25rem;
+  width: max-content;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* The phone header has a second row for its action buttons. */
+@media (max-width: 639px) {
+  #header-nav dialog {
+    top: 6.5rem;
+    /* Center each header popover regardless of which button opened it. */
+    left: 50% !important;
+    right: auto !important;
+    max-width: calc(100vw - 1rem);
+    transform: translateX(-50%);
+  }
+}
+
+#user-popover a:hover {
+  cursor: pointer;
+  background-color: var(--color-yellow);
+}
+
+#user-popover #logout{
+  color: var(--color-pink);
+}
+
+#user-popover #logout:hover{
+  background-color: var(--color-pink);
+  color: var(--color-white);
+}
