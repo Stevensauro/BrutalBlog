@@ -103,8 +103,12 @@ export default function NotificationContainer({
           <button
             type="button"
             onClick={() => handleReadAllNotificationsOnClick()}
-            disabled={readAllNotificationsMutationPending}
-            className="h-7 border-2 border-main-border bg-main px-2 py-1 font-jetbrains text-[0.65rem] font-bold uppercase hover:bg-yellow disabled:cursor-wait disabled:opacity-50 sm:p-1"
+            disabled={
+              readAllNotificationsMutationPending ||
+              unreadNotificationsQueryPending ||
+              unreadNotifications === 0
+            }
+            className="h-7 border-2 border-main-border bg-main px-2 py-1 font-jetbrains text-[0.65rem] font-bold uppercase hover:bg-yellow disabled:cursor-not-allowed disabled:opacity-50 sm:p-1"
           >
             mark all read
           </button>
@@ -124,7 +128,7 @@ export default function NotificationContainer({
       />
     </div>
   ) : (
-    <div className="min-w-0 flex-1" autoFocus>
+    <div className="mx-auto w-full max-w-5xl min-w-0 flex-1" autoFocus>
       <div className="flex flex-col items-center gap-3 py-4 text-center sm:flex-row sm:justify-between sm:text-left">
         <div className="flex min-w-0 flex-col items-center sm:items-start">
           <span className="break-words font-archivo-black text-2xl uppercase sm:text-6xl">

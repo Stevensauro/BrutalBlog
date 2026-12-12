@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useRef } from "react";
 
-const POST_TYPES = ["essay", "tutorial", "rant"];
+const POST_TYPES = ["essay", "tutorial", "rant", "showcase"];
 const POST_SORT = ["newest", "oldest"];
 
 const partialTagPattern =

@@ -428,7 +428,7 @@ export default function CommentsContainer({ postId, postOwnerPublicId }) {
     isPendingMutation && variables?.comment?.parentComment == null;
 
   return (
-    <div id="comments-container" className="border-t-3 mt-20 py-8">
+    <div id="comments-container" className="border-t-3 mt-8 py-8">
       <div>
         <h2 className="font-archivo-black uppercase text-3xl mb-6">Comments</h2>
         {!token && <div>log in to leave a comment</div>}

@@ -210,6 +210,12 @@ router.get("/comment/mentions", checkAuth, async (req, res, next) => {
   }
 });
 
+// The header refreshes this small snapshot when a tab regains focus, so
+// profile changes made in another browser reach its local UI state.
+router.get("/me/global", checkAuth, (req, res) => {
+  return res.status(200).json({ user: req.user.getGlobalData() });
+});
+
 router.get("/me", checkAuth, async (req, res, next) => {
   try {
     const profileData = req.user.getProfileData();

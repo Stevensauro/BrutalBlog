@@ -11,6 +11,7 @@ const fontStyle = [
 ];
 
 const insert = [
+  { label: "divider", markdown: "---\n\n" },
   { label: "quote", markdown: "> quote here" },
   { label: "list", markdown: "- item 1\n- item 2" },
   { label: "code", markdown: "`console.log('hi')`" },

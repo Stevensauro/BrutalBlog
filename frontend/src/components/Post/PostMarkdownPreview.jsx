@@ -124,7 +124,7 @@ const markdownComponents = {
         title={title}
         loading="lazy"
         decoding="async"
-        className={`h-auto my-5 bg-gray shadow-sharp-r2 shadow-pink border-3 border-main-border ${imageSizeClasses[size] ?? imageSizeClasses.md} ${imageAlignClasses[align] ?? imageAlignClasses.center} ${align !== "center" ? imageFloatSizeClasses[size] ?? "" : ""}`}
+        className={`h-auto ${align === "center" ? "my-5" : "my-0"} bg-gray shadow-sharp-r2 shadow-pink border-3 border-main-border ${imageSizeClasses[size] ?? imageSizeClasses.md} ${imageAlignClasses[align] ?? imageAlignClasses.center} ${align !== "center" ? imageFloatSizeClasses[size] ?? "" : ""}`}
       />
     );
   },
@@ -236,6 +236,14 @@ const markdownComponents = {
   },
   p({ node, ...props }) {
     return <p {...props} className="my-4" />;
+  },
+  hr({ node, ...props }) {
+    return (
+      <hr
+        {...props}
+        className="clear-both my-8 h-1 w-full border-0 bg-main-border"
+      />
+    );
   },
   // New sections begin below wrapped images; paragraphs can flow beside them.
   h1({ node, ...props }) {

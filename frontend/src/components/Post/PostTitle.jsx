@@ -17,6 +17,7 @@ const postTypeColors = {
   essay: "bg-black! text-white!",
   tutorial: "bg-pink! text-white!",
   rant: "bg-light-blue! text-white!",
+  showcase: "bg-purple! text-white!",
 };
 
 export default function PostTitle({
@@ -458,6 +459,34 @@ export default function PostTitle({
                 onChange={() => setSelectedType("rant")}
               />
               Rant
+            </label>
+            <label
+              className="
+                    transition-all
+                    cursor-pointer
+                    border-2
+                    border-main-border
+                    px-3
+                    py-1
+                    opacity-60
+                    scale-95
+                    has-checked:scale-100
+                    has-checked:opacity-100
+                    has-checked:bg-purple
+                    has-checked:text-white
+                    has-focus-visible:outline-2
+                    has-focus-visible:outline-offset-2
+                  "
+            >
+              <input
+                className="sr-only"
+                type="radio"
+                name="type"
+                value="showcase"
+                checked={selectedType === "showcase"}
+                onChange={() => setSelectedType("showcase")}
+              />
+              Showcase
             </label>
           </div>
           {/* Native popover keeps the type list above the editor on phones. */}

@@ -22,6 +22,8 @@ export default function PostMetaData({ post, isCard }) {
         return "bg-pink";
       case "tutorial":
         return "bg-light-blue";
+      case "showcase":
+        return "bg-purple text-white!";
 
       default:
         break;

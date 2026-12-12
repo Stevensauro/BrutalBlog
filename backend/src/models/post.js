@@ -6,6 +6,8 @@ import { createExcerpt } from "../util/markdownParser.js";
 
 import Follow from "./follow.js";
 
+export const POST_TYPES = ["essay", "tutorial", "rant", "showcase"];
+
 export function createSlug(title) {
   return title
     .normalize("NFKD")
@@ -65,7 +67,7 @@ const postSchema = new mongoose.Schema(
     },
     type: {
       type: String,
-      enum: ["essay", "tutorial", "rant"],
+      enum: POST_TYPES,
       required: [function () { return this.status !== "draft"; }, "Post type is required."],
       trim: true,
       lowercase: true,

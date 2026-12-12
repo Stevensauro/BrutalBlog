@@ -1,12 +1,13 @@
 import { Link, useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import {
   makeBackgroundTailwindColor,
   resetWindowOnClick,
 } from "../../utils/ui";
 import { logout } from "../../store/auth-actions";
+import { uiActions } from "../../store/ui-slice";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { api } from "../../utils/axios-instance";
@@ -24,6 +25,26 @@ export default function HeaderAuthNav() {
   const navigate = useNavigate();
   const token = useSelector((state) => state.auth.accessToken);
   const ui = useSelector((state) => state.ui);
+
+  // Redux is local to this browser. Refresh the server's small UI snapshot
+  // when this tab regains focus to pick up changes made elsewhere.
+  const { data: freshUi } = useQuery({
+    queryKey: ["user", "global", ui.publicId],
+    queryFn: async () => {
+      const response = await api.get("/user/me/global");
+      return response.data.user;
+    },
+    enabled: Boolean(token && ui.publicId),
+    refetchOnWindowFocus: "always",
+  });
+
+  useEffect(() => {
+    // Ignore a response for an account that was logged out or replaced while
+    // the request was in flight.
+    if (token && freshUi?.publicId === ui.publicId) {
+      dispatch(uiActions.setState(freshUi));
+    }
+  }, [dispatch, freshUi, token, ui.publicId]);
 
   const { mutate: createDraft, isPending: isCreatingDraft, error: createDraftError } = useMutation({
     mutationFn: async () => {

@@ -7,7 +7,7 @@ import { uploadBlogImages, deleteBlogImage } from "../util/user.js";
 
 import CommentLike from "../models/commentLike.js";
 import User from "../models/user.js";
-import Post from "../models/post.js";
+import Post, { POST_TYPES } from "../models/post.js";
 import Comment, { makeDeletedCommentBody } from "../models/comment.js";
 import Notification from "../models/notification.js";
 import Follow from "../models/follow.js";
@@ -223,7 +223,7 @@ router.get("/all", optionalAuth, async (req, res, next) => {
     const types = rawTypes ? rawTypes.split(",") : [];
     const tags = rawTags ? rawTags.split(",") : [];
     
-    const allowedTypes = new Set(["essay", "tutorial", "rant"]);
+    const allowedTypes = new Set(POST_TYPES);
 
     if (types.some((type) => !allowedTypes.has(type))) {
       return res.status(400).json({ message: "Invalid post types." });
